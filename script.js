@@ -153,7 +153,7 @@ async function loadProjectVideos() {
     const response = await fetch(archiveUrl);
     if (!response.ok) throw new Error("Could not load the project video archive.");
     const archive = await JSZip.loadAsync(await response.blob());
-    const clips = Object.values(archive.files).filter((file) => !file.dir && /\\.mp4$/i.test(file.name)).sort((a,b) => a.name.localeCompare(b.name));
+    const clips = Object.values(archive.files).filter((file) => !file.dir && /\.mp4$/i.test(file.name)).sort((a,b) => a.name.localeCompare(b.name));
     if (!clips.length) throw new Error("No MP4 clips were found in the archive.");
     for (const [index, clip] of clips.entries()) {
       const blob = await clip.async("blob");
