@@ -226,3 +226,28 @@ themeToggle?.addEventListener("click", () => {
   applyTheme(next);
   try { localStorage.setItem("silver-stone-theme", next); } catch {}
 });
+
+
+// Unified motion layer: Lenis remains the single scroll engine; reveals use native observers.
+const header = document.querySelector("[data-header]");
+const motionTargets = document.querySelectorAll(".section, .stats, .process-band, .service-card, .proof, .gallery-card, .video-card, .contact-button");
+if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.documentElement.classList.add("reveal-ready");
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -36px 0px" });
+  motionTargets.forEach((element) => {
+    element.setAttribute("data-reveal", "");
+    revealObserver.observe(element);
+  });
+}
+function updateHeaderState() {
+  if (header) header.classList.toggle("is-scrolled", window.scrollY > 24);
+}
+window.addEventListener("scroll", updateHeaderState, { passive: true });
+updateHeaderState();
