@@ -148,14 +148,23 @@ async function loadProjectMedia() {
   if (!grid || !status) return;
   const archiveUrl = "https://raw.githubusercontent.com/kibuchi-solo/silver-stone/main/WhatsApp%20Unknown%202026-12-16%20at%2012.37.35%20AM.zip";
   try {
-    if (!window.JSZip) throw new Error("Media library unavailable. Please refresh the page.");
     status.textContent = "Loading project photos and videos…";
-    const response = await fetch(archiveUrl);
+    if (!window.JSZip) {
+      await new Promise((resolve, reject) => {
+        const fallback = document.createElement("script");
+        fallback.src = "https://unpkg.com/jszip@3.10.1/dist/jszip.min.js";
+        fallback.onload = resolve;
+        fallback.onerror = () => reject(new Error("The media library could not be loaded. Please refresh the page."));
+        document.head.append(fallback);
+      });
+    }
+    if (!window.JSZip) throw new Error("The media library is unavailable.");
+    const response = await fetch(archiveUrl, { cache: "force-cache" });
     if (!response.ok) throw new Error("Could not load the project media archive.");
     const archive = await JSZip.loadAsync(await response.blob());
     const files = Object.values(archive.files).filter((file) => !file.dir);
     const images = files.filter((file) => /\.(jpe?g|png|webp)$/i.test(file.name)).sort((a,b) => a.name.localeCompare(b.name));
-    const clips = files.filter((file) => /\.mp4$/i.test(file.name)).sort((a,b) => a.name.localeCompare(b.name));
+    const clips = files.filter((file) => /\.(mp4|m4v|webm|mov|3gp)$/i.test(file.name)).sort((a,b) => a.name.localeCompare(b.name));
     for (const [index, file] of images.entries()) {
       const blob = await file.async("blob");
       const src = URL.createObjectURL(blob);
@@ -168,7 +177,9 @@ async function loadProjectMedia() {
     }
     for (const [index, clip] of clips.entries()) {
       const blob = await clip.async("blob");
-      const url = URL.createObjectURL(new Blob([blob], { type: "video/mp4" }));
+      const extension = clip.name.split(".").pop().toLowerCase();
+      const mime = ({ mp4: "video/mp4", m4v: "video/mp4", webm: "video/webm", mov: "video/quicktime", "3gp": "video/3gpp" })[extension] || "video/mp4";
+      const url = URL.createObjectURL(new Blob([blob], { type: mime }));
       const card = document.createElement("article");
       card.className = "video-card";
       const video = document.createElement("video");
@@ -188,6 +199,7 @@ async function loadProjectMedia() {
       grid.append(card);
     }
     status.textContent = images.length + " additional photos · " + clips.length + " project videos";
+    if (!images.length && !clips.length) status.textContent = "No extra media was found in the archive; the project gallery is still available above.";
   } catch (error) {
     status.textContent = error.message || "Project media is temporarily unavailable.";
     status.classList.add("video-error");
@@ -202,7 +214,8 @@ if (window.Lenis) {
 }
 loadProjectMedia();
 
-\n// Accessible theme switch: dark graphite is default; visitor choice persists.
+
+// Accessible theme switch: dark graphite is default; visitor choice persists.
 const themeToggle = document.querySelector("[data-theme-toggle]");
 const themeLabel = document.querySelector("[data-theme-label]");
 const savedTheme = (() => {

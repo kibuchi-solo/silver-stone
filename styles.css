@@ -1289,7 +1289,8 @@ body{
 }
 @media(prefers-reduced-motion:reduce){.gallery-card img{transition:none}}
 
-\n/* Theme switch: dark is the initial appearance; light mode remains one tap away. */
+
+/* Theme switch: dark is the initial appearance; light mode remains one tap away. */
 :root{color-scheme:dark}
 .theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 13px;border:1px solid rgba(255,255,255,.22);border-radius:4px;background:rgba(255,255,255,.08);color:#f5f1e8;font:600 .68rem/1 inherit;letter-spacing:.04em;cursor:pointer;white-space:nowrap}
 .theme-toggle:hover{background:rgba(255,255,255,.15)}
@@ -1560,4 +1561,114 @@ input:focus, select:focus, textarea:focus { outline:2px solid rgba(56,189,248,.5
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
   .reveal-ready [data-reveal] { opacity:1; transform:none; }
+}
+
+
+/* Final cleanup: true primary colours, working theme contrast, and visible project photography. */
+:root {
+  --brand-blue: #0000ff;
+  --brand-red: #ff0000;
+  --orange: #0000ff;
+  --amber: #0000ff;
+  --teal: #0000ff;
+}
+:root[data-theme="dark"] {
+  --bg: #080808;
+  --surface: #151515;
+  --surface-2: #202020;
+  --surface-3: #303030;
+  --text: #ffffff;
+  --muted: #c7c7c7;
+  --line: rgba(255,255,255,.16);
+  --line-strong: rgba(255,255,255,.3);
+}
+:root[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f4f4f4;
+  --surface-2: #eaeaea;
+  --surface-3: #dedede;
+  --text: #111111;
+  --muted: #444444;
+  --line: rgba(0,0,0,.14);
+  --line-strong: rgba(0,0,0,.28);
+}
+body { background: var(--bg) !important; color: var(--text); }
+.brand b, .brand-mark, .theme-icon, .stats strong, .text-link,
+.bottom-nav a.active, .service-icon, .hero-panel > div,
+.process-band span, .gallery-card span { color: #0000ff !important; }
+.header-call, .btn-primary, .filter-bar button.active {
+  background: #0000ff !important;
+  border-color: #0000ff !important;
+  color: #ffffff !important;
+  box-shadow: none;
+}
+.status-dot, .trust-ribbon i { background: #ff0000 !important; box-shadow: none !important; }
+.hero-image { filter: none !important; opacity: 1 !important; }
+.hero-shade {
+  background: linear-gradient(90deg, rgba(0,0,0,.78), rgba(0,0,0,.42) 55%, rgba(0,0,0,.12)) !important;
+}
+.hero-graphic { opacity: .92; }
+.service-band {
+  background:
+    linear-gradient(rgba(0,0,0,.72), rgba(0,0,0,.78)),
+    url("./photos/photo-15.jpeg") center 45% / cover no-repeat !important;
+  color: #ffffff;
+}
+.gallery-section {
+  background:
+    linear-gradient(rgba(0,0,0,.68), rgba(0,0,0,.74)),
+    url("./photos/photo-23.jpeg") center / cover no-repeat !important;
+  color: #ffffff;
+}
+.video-section {
+  background:
+    linear-gradient(rgba(0,0,0,.72), rgba(0,0,0,.78)),
+    url("./photos/photo-19.jpeg") center / cover no-repeat !important;
+  color: #ffffff;
+}
+.contact-section {
+  background:
+    linear-gradient(rgba(0,0,0,.72), rgba(0,0,0,.78)),
+    url("./photos/photo-29.jpeg") center / cover no-repeat !important;
+  color: #ffffff;
+}
+.service-card, .video-card, .gallery-card, .photo-tile {
+  background: rgba(18,18,18,.9);
+  color: #ffffff;
+}
+.proof { display: none !important; }
+:root[data-theme="light"] body { background: #ffffff !important; color: #111111; }
+:root[data-theme="light"] .site-header {
+  background: rgba(255,255,255,.96) !important;
+  color: #111111;
+}
+:root[data-theme="light"] .desktop-nav a { color: #222222; }
+:root[data-theme="light"] .service-band,
+:root[data-theme="light"] .gallery-section,
+:root[data-theme="light"] .video-section,
+:root[data-theme="light"] .contact-section { color: #ffffff; }
+:root[data-theme="light"] .hero-panel { background: rgba(0,0,0,.86); color: #ffffff; }
+:root[data-theme="light"] .theme-toggle {
+  background: #ffffff !important;
+  color: #0000ff !important;
+  border: 1px solid #0000ff !important;
+}
+:root[data-theme="dark"] .theme-toggle {
+  background: #202020 !important;
+  color: #ffffff !important;
+  border: 1px solid #ffffff !important;
+}
+:root[data-theme="light"] .quote-form {
+  background: #ffffff !important;
+  color: #111111;
+}
+:root[data-theme="light"] .quote-form input,
+:root[data-theme="light"] .quote-form select,
+:root[data-theme="light"] .quote-form textarea {
+  background: #f4f4f4 !important;
+  color: #111111 !important;
+}
+.gallery-card img, .proof-image, .photo-tile img { filter: none !important; }
+@media (max-width: 720px) {
+  .service-band, .gallery-section, .video-section, .contact-section { background-attachment: scroll !important; }
 }
