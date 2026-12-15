@@ -154,8 +154,8 @@ async function loadProjectMedia() {
     if (!response.ok) throw new Error("Could not load the project media archive.");
     const archive = await JSZip.loadAsync(await response.blob());
     const files = Object.values(archive.files).filter((file) => !file.dir);
-    const images = files.filter((file) => /\\.(jpe?g|png|webp)$/i.test(file.name)).sort((a,b) => a.name.localeCompare(b.name));
-    const clips = files.filter((file) => /\\.mp4$/i.test(file.name)).sort((a,b) => a.name.localeCompare(b.name));
+    const images = files.filter((file) => /\.(jpe?g|png|webp)$/i.test(file.name)).sort((a,b) => a.name.localeCompare(b.name));
+    const clips = files.filter((file) => /\.mp4$/i.test(file.name)).sort((a,b) => a.name.localeCompare(b.name));
     for (const [index, file] of images.entries()) {
       const blob = await file.async("blob");
       const src = URL.createObjectURL(blob);
