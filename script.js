@@ -34,7 +34,6 @@ const photos = [
 
 const filterBar = document.querySelector("[data-filter-bar]");
 const galleryGrid = document.querySelector("[data-gallery-grid]");
-const galleryCount = document.querySelector("[data-gallery-count]");
 const lightbox = document.querySelector("[data-lightbox]");
 const lightboxImage = document.querySelector("[data-lightbox-image]");
 const lightboxCategory = document.querySelector("[data-lightbox-category]");
@@ -53,7 +52,6 @@ function renderFilters() {
 
 function renderGallery() {
   const visiblePhotos = currentCategory === "All" ? photos : photos.filter((photo) => photo.category === currentCategory);
-  galleryCount.textContent = `Showing ${visiblePhotos.length} of ${photos.length} photos`;
   galleryGrid.innerHTML = visiblePhotos
     .map((photo, index) => {
       const classes = ["gallery-card"];
@@ -198,7 +196,7 @@ async function loadProjectMedia() {
       card.append(video, caption);
       grid.append(card);
     }
-    status.textContent = images.length + " additional photos · " + clips.length + " project videos";
+    status.textContent = clips.length ? "Project videos ready to watch" : "Explore the project gallery above";
     if (!images.length && !clips.length) status.textContent = "No extra media was found in the archive; the project gallery is still available above.";
   } catch (error) {
     status.textContent = error.message || "Project media is temporarily unavailable.";
