@@ -1058,3 +1058,95 @@ h3 {
     transition: none !important;
   }
 }
+
+
+/* Premium brand refresh — Silver Stone Electric Solution */
+:root {
+  --bg: #0b1420;
+  --surface: #111e2b;
+  --surface-2: #172635;
+  --surface-3: #223545;
+  --line: rgba(232, 221, 203, 0.13);
+  --line-strong: rgba(232, 221, 203, 0.24);
+  --text: #f4f0e8;
+  --muted: #b2bdc5;
+  --soft: #e1e4e2;
+  --orange: #d6a866;
+  --amber: #e8c58c;
+  --teal: #78aa9c;
+  --green: #78aa9c;
+  --shadow: 0 28px 90px rgba(0, 0, 0, 0.38);
+}
+body {
+  background:
+    radial-gradient(circle at 8% 8%, rgba(214, 168, 102, 0.12), transparent 30rem),
+    radial-gradient(circle at 92% 30%, rgba(120, 170, 156, 0.09), transparent 28rem),
+    var(--bg);
+}
+.site-header {
+  background: rgba(11, 20, 32, 0.84);
+  border-color: rgba(232, 221, 203, 0.18);
+}
+.brand b, .text-link:hover { color: var(--orange); }
+.brand-mark {
+  background: linear-gradient(135deg, rgba(214, 168, 102, 0.2), rgba(120, 170, 156, 0.12));
+  border-color: rgba(214, 168, 102, 0.38);
+}
+.header-call, .btn-primary {
+  color: #17202a;
+  background: linear-gradient(135deg, #e8c58c, #c99550);
+  box-shadow: 0 14px 34px rgba(201, 149, 80, 0.2);
+}
+.eyebrow {
+  color: #ead4b0;
+  background: rgba(214, 168, 102, 0.11);
+  border-color: rgba(214, 168, 102, 0.24);
+}
+.hero-panel {
+  color: #f4f0e8;
+  background: rgba(12, 23, 35, 0.82);
+  border-color: rgba(232, 221, 203, 0.2);
+}
+.hero-panel > div, .process-band span { color: var(--teal); }
+.hero-panel li::before { background: var(--orange); }
+.stats div { background: rgba(17, 30, 43, 0.96); }
+.stats strong { color: var(--orange); }
+.process-band div, .service-card {
+  background: linear-gradient(155deg, rgba(255,255,255,0.055), rgba(255,255,255,0.018)), var(--surface-2);
+}
+.service-icon, .contact-button span {
+  color: var(--orange);
+  background: rgba(214, 168, 102, 0.11);
+  border-color: rgba(214, 168, 102, 0.25);
+}
+.photo-tile:hover, .gallery-card:hover, .service-card:hover, .contact-button:hover {
+  border-color: rgba(214, 168, 102, 0.48);
+}
+.filter-bar button.active {
+  color: #17202a;
+  background: var(--orange);
+  border-color: var(--orange);
+}
+.contact-button {
+  color: var(--text);
+  background: rgba(12, 23, 35, 0.78);
+}
+.quote-form {
+  color: var(--text);
+  background: rgba(12, 23, 35, 0.9);
+  border-color: rgba(232, 221, 203, 0.18);
+}
+.quote-form input, .quote-form select, .quote-form textarea {
+  color: var(--text);
+  background: rgba(5, 12, 20, 0.72);
+}
+.check-list li::before {
+  background: var(--teal);
+  box-shadow: 0 0 0 5px rgba(120, 170, 156, 0.12);
+}
+.bottom-nav { background: rgba(11, 20, 32, 0.97); }
+@media (prefers-reduced-motion: no-preference) {
+  .service-card, .photo-tile, .gallery-card, .contact-button {
+    transition-duration: 240ms;
+  }
+}
