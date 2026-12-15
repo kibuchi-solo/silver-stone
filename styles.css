@@ -1288,3 +1288,40 @@ body{
  .proof:before{inset:0 -18px}
 }
 @media(prefers-reduced-motion:reduce){.gallery-card img{transition:none}}
+
+\n/* Theme switch: dark is the initial appearance; light mode remains one tap away. */
+:root{color-scheme:dark}
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 13px;border:1px solid rgba(255,255,255,.22);border-radius:4px;background:rgba(255,255,255,.08);color:#f5f1e8;font:600 .68rem/1 inherit;letter-spacing:.04em;cursor:pointer;white-space:nowrap}
+.theme-toggle:hover{background:rgba(255,255,255,.15)}
+.theme-icon{font-size:1.1rem;line-height:1}
+:root[data-theme="dark"] body{background-color:#111a17;color:#edf0e9;background-image:radial-gradient(ellipse at 12% 18%,rgba(185,107,67,.08),transparent 34rem),radial-gradient(ellipse at 88% 62%,rgba(124,149,129,.08),transparent 38rem),url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E")}
+:root[data-theme="dark"] .site-header{background:rgba(21,31,27,.92);border-color:rgba(235,239,229,.13);box-shadow:0 10px 35px rgba(0,0,0,.25)}
+:root[data-theme="dark"] .brand, :root[data-theme="dark"] .desktop-nav a{color:#edf0e9}
+:root[data-theme="dark"] .brand-mark,:root[data-theme="dark"] .header-call{background:#b96b43;color:#fff}
+:root[data-theme="dark"] .theme-toggle{border-color:rgba(235,239,229,.22);background:rgba(255,255,255,.07);color:#f5f1e8}
+:root[data-theme="dark"] .hero{background:#111a17}
+:root[data-theme="dark"] .hero-panel{background:rgba(29,42,35,.95);color:#f0f0e8;border:1px solid rgba(255,255,255,.12)}
+:root[data-theme="dark"] .hero-panel ul{color:#c0c9bd}
+:root[data-theme="dark"] .stats,:root[data-theme="dark"] .service-band{background-color:#17251e;color:#f0f0e8}
+:root[data-theme="dark"] .process-band{background:#202d26;color:#edf0e9}
+:root[data-theme="dark"] .process-band p,:root[data-theme="dark"] .section-copy>p:not(.eyebrow),:root[data-theme="dark"] .proof-copy p:not(.eyebrow),:root[data-theme="dark"] .check-list{color:#bdc7bb}
+:root[data-theme="dark"] .proof:before{background:linear-gradient(90deg,rgba(17,26,23,.95),rgba(17,26,23,.88)),url("./photos/photo-12.jpeg") center/cover}
+:root[data-theme="dark"] .gallery-section{background:linear-gradient(180deg,rgba(17,26,23,.94),rgba(25,37,31,.96)),url("./photos/photo-23.jpeg") center/cover fixed}
+:root[data-theme="dark"] .gallery-count{color:#b7c1b5}
+:root[data-theme="dark"] .gallery-card{background:#26352d}
+:root[data-theme="dark"] .video-section{background:#17231d;color:#f0f0e8}
+:root[data-theme="dark"] .contact-section{background:linear-gradient(90deg,rgba(13,22,18,.96),rgba(13,22,18,.88)),url("./photos/photo-29.jpeg") center/cover;color:#fff}
+:root[data-theme="dark"] .quote-form{background:#202e26;color:#f0f0e8;border:1px solid rgba(255,255,255,.12)}
+:root[data-theme="dark"] .quote-form input,:root[data-theme="dark"] .quote-form select,:root[data-theme="dark"] .quote-form textarea{background:#111a16;color:#f0f0e8;border-color:rgba(255,255,255,.18)}
+:root[data-theme="dark"] .quote-form input::placeholder,:root[data-theme="dark"] .quote-form textarea::placeholder{color:#9eaa9f}
+:root[data-theme="dark"] .filter-bar button{color:#c5cec2;border-color:rgba(255,255,255,.2)}
+:root[data-theme="dark"] .filter-bar button.active{background:#b96b43;border-color:#b96b43;color:white}
+:root[data-theme="dark"] .bottom-nav{background:rgba(21,31,27,.97);border-color:rgba(255,255,255,.12)}
+:root[data-theme="dark"] .bottom-nav a{color:#d8dfd5}
+:root[data-theme="dark"] .lightbox{background:rgba(5,10,8,.94)}
+:root[data-theme="dark"] .lightbox figure{background:#202e26;color:#f0f0e8}
+:root[data-theme="dark"] .lightbox-close{background:#b96b43}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="light"] .theme-toggle{background:#26372f;color:#f5f1e8;border-color:rgba(32,43,37,.2)}
+@media(max-width:980px){.theme-toggle{margin-left:auto;margin-right:8px}}
+@media(max-width:720px){.site-header{display:flex;flex-wrap:wrap}.theme-toggle{min-height:38px;padding:0 10px}.header-call{padding:0 12px}}

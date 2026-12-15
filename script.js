@@ -201,3 +201,26 @@ if (window.Lenis) {
   window.silverStoneLenis = lenis;
 }
 loadProjectMedia();
+
+\n// Accessible dark/light appearance switch. Dark is the default; remember the visitor's choice.
+const themeToggle = document.querySelector("[data-theme-toggle]");
+const themeLabel = document.querySelector("[data-theme-label]");
+const savedTheme = (() => { try { return localStorage.getItem("silver-stone-theme"); } catch { return null; } })();
+function applyTheme(theme) {
+  const dark = theme === "dark";
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  document.documentElement.style.colorScheme = dark ? "dark" : "light";
+  if (themeToggle) {
+    themeToggle.setAttribute("aria-pressed", String(dark));
+    themeToggle.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+  }
+  if (themeLabel) themeLabel.textContent = dark ? "Light mode" : "Dark mode";
+  const icon = themeToggle && themeToggle.querySelector(".theme-icon");
+  if (icon) icon.textContent = dark ? "☼" : "☾";
+}
+applyTheme(savedTheme === "light" ? "light" : "dark");
+themeToggle?.addEventListener("click", () => {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  applyTheme(next);
+  try { localStorage.setItem("silver-stone-theme", next); } catch {}
+});
