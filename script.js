@@ -202,21 +202,23 @@ if (window.Lenis) {
 }
 loadProjectMedia();
 
-\n// Accessible dark/light appearance switch. Dark is the default; remember the visitor's choice.
+\n// Accessible theme switch: dark graphite is default; visitor choice persists.
 const themeToggle = document.querySelector("[data-theme-toggle]");
 const themeLabel = document.querySelector("[data-theme-label]");
-const savedTheme = (() => { try { return localStorage.getItem("silver-stone-theme"); } catch { return null; } })();
+const savedTheme = (() => {
+  try { return localStorage.getItem("silver-stone-theme"); } catch { return null; }
+})();
 function applyTheme(theme) {
-  const dark = theme === "dark";
-  document.documentElement.dataset.theme = dark ? "dark" : "light";
-  document.documentElement.style.colorScheme = dark ? "dark" : "light";
-  if (themeToggle) {
-    themeToggle.setAttribute("aria-pressed", String(dark));
-    themeToggle.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
-  }
-  if (themeLabel) themeLabel.textContent = dark ? "Light mode" : "Dark mode";
-  const icon = themeToggle && themeToggle.querySelector(".theme-icon");
-  if (icon) icon.textContent = dark ? "☼" : "☾";
+  const selected = theme === "light" ? "light" : "dark";
+  const dark = selected === "dark";
+  document.documentElement.dataset.theme = selected;
+  document.documentElement.style.colorScheme = selected;
+  if (!themeToggle) return;
+  themeToggle.setAttribute("aria-pressed", String(dark));
+  themeToggle.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+  if (themeLabel) themeLabel.textContent = dark ? "Light theme" : "Dark theme";
+  const icon = themeToggle.querySelector(".theme-icon");
+  if (icon) icon.textContent = dark ? "☀" : "☾";
 }
 applyTheme(savedTheme === "light" ? "light" : "dark");
 themeToggle?.addEventListener("click", () => {
