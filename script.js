@@ -141,20 +141,31 @@ renderGallery();
 updateActiveNav();
 
 
-// Load the supplied MP4 clips from the project ZIP and expose native video controls.
-async function loadProjectVideos() {
+// Extract the supplied project media once and add it to the native galleries.
+async function loadProjectMedia() {
   const grid = document.querySelector("[data-video-grid]");
   const status = document.querySelector("[data-video-status]");
   if (!grid || !status) return;
   const archiveUrl = "https://raw.githubusercontent.com/kibuchi-solo/silver-stone/main/WhatsApp%20Unknown%202026-12-16%20at%2012.37.35%20AM.zip";
   try {
-    if (!window.JSZip) throw new Error("Video player library unavailable. Please refresh.");
-    status.textContent = "Loading project clips…";
+    if (!window.JSZip) throw new Error("Media library unavailable. Please refresh the page.");
+    status.textContent = "Loading project photos and videos…";
     const response = await fetch(archiveUrl);
-    if (!response.ok) throw new Error("Could not load the project video archive.");
+    if (!response.ok) throw new Error("Could not load the project media archive.");
     const archive = await JSZip.loadAsync(await response.blob());
-    const clips = Object.values(archive.files).filter((file) => !file.dir && /\.mp4$/i.test(file.name)).sort((a,b) => a.name.localeCompare(b.name));
-    if (!clips.length) throw new Error("No MP4 clips were found in the archive.");
+    const files = Object.values(archive.files).filter((file) => !file.dir);
+    const images = files.filter((file) => /\\.(jpe?g|png|webp)$/i.test(file.name)).sort((a,b) => a.name.localeCompare(b.name));
+    const clips = files.filter((file) => /\\.mp4$/i.test(file.name)).sort((a,b) => a.name.localeCompare(b.name));
+    for (const [index, file] of images.entries()) {
+      const blob = await file.async("blob");
+      const src = URL.createObjectURL(blob);
+      photos.push({ id: 32 + index, src, title: "Project Installation " + (index + 1), category: "Project Photos", detail: "Additional Silver Stone Electric project photograph supplied for the company portfolio.", orientation: "portrait" });
+    }
+    if (images.length) {
+      if (!categories.includes("Project Photos")) categories.push("Project Photos");
+      renderFilters();
+      renderGallery();
+    }
     for (const [index, clip] of clips.entries()) {
       const blob = await clip.async("blob");
       const url = URL.createObjectURL(new Blob([blob], { type: "video/mp4" }));
@@ -176,10 +187,17 @@ async function loadProjectVideos() {
       card.append(video, caption);
       grid.append(card);
     }
-    status.textContent = clips.length + " project videos available";
+    status.textContent = images.length + " additional photos · " + clips.length + " project videos";
   } catch (error) {
-    status.textContent = error.message || "Project videos are temporarily unavailable.";
+    status.textContent = error.message || "Project media is temporarily unavailable.";
     status.classList.add("video-error");
   }
 }
-loadProjectVideos();
+
+// Lenis uses its built-in RAF loop, native anchor handling and reduced-motion support.
+if (window.Lenis) {
+  const lenis = new Lenis({ autoRaf: true, anchors: true, allowNestedScroll: true, respectReducedMotion: true });
+  lenis.on("scroll", updateActiveNav);
+  window.silverStoneLenis = lenis;
+}
+loadProjectMedia();
