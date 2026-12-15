@@ -139,3 +139,47 @@ window.addEventListener("scroll", updateActiveNav, { passive: true });
 renderFilters();
 renderGallery();
 updateActiveNav();
+
+
+// Load the supplied MP4 clips from the project ZIP and expose native video controls.
+async function loadProjectVideos() {
+  const grid = document.querySelector("[data-video-grid]");
+  const status = document.querySelector("[data-video-status]");
+  if (!grid || !status) return;
+  const archiveUrl = "https://raw.githubusercontent.com/kibuchi-solo/silver-stone/main/WhatsApp%20Unknown%202026-12-16%20at%2012.37.35%20AM.zip";
+  try {
+    if (!window.JSZip) throw new Error("Video player library unavailable. Please refresh.");
+    status.textContent = "Loading project clips…";
+    const response = await fetch(archiveUrl);
+    if (!response.ok) throw new Error("Could not load the project video archive.");
+    const archive = await JSZip.loadAsync(await response.blob());
+    const clips = Object.values(archive.files).filter((file) => !file.dir && /\.mp4$/i.test(file.name)).sort((a,b) => a.name.localeCompare(b.name));
+    if (!clips.length) throw new Error("No MP4 clips were found in the archive.");
+    for (const [index, clip] of clips.entries()) {
+      const blob = await clip.async("blob");
+      const url = URL.createObjectURL(new Blob([blob], { type: "video/mp4" }));
+      const card = document.createElement("article");
+      card.className = "video-card";
+      const video = document.createElement("video");
+      video.controls = true;
+      video.preload = "metadata";
+      video.playsInline = true;
+      video.src = url;
+      video.setAttribute("aria-label", "Silver Stone Electric project video " + (index + 1));
+      const caption = document.createElement("div");
+      caption.className = "video-caption";
+      const heading = document.createElement("strong");
+      heading.textContent = "Project video " + (index + 1);
+      const note = document.createElement("span");
+      note.textContent = "Silver Stone Electric Solution";
+      caption.append(heading, note);
+      card.append(video, caption);
+      grid.append(card);
+    }
+    status.textContent = clips.length + " project videos available";
+  } catch (error) {
+    status.textContent = error.message || "Project videos are temporarily unavailable.";
+    status.classList.add("video-error");
+  }
+}
+loadProjectVideos();
